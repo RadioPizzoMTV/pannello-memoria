@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pannello Memoria</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Pannello Memoria</h1>
+        <p class="description">Salva e organizza i tuoi siti web, video e ascolta le tue stazioni radio preferite.</p>
+    </header>
+    
+    <div class="container">
+        <section class="input-section" id="input-section">
+            <h2>Aggiungi Nuovo Contenuto</h2>
+            
+            <div class="type-selector">
+                <div class="type-btn video-btn active" data-type="video">Video</div>
+                <div class="type-btn site-btn" data-type="sito">Sito Web</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="siteName">Titolo:</label>
+                <input type="text" id="siteName" placeholder="Es. Video ricetta pasta al pesto">
+            </div>
+            
+            <div class="form-group" id="url-group">
+                <label for="siteUrl">Indirizzo Web (URL):</label>
+                <input type="text" id="siteUrl" placeholder="Es. https://www.youtube.com/watch?v=...">
+            </div>
+            
+            <div class="form-group">
+                <label for="siteDescription">Descrizione (opzionale):</label>
+                <textarea id="siteDescription" placeholder="Aggiungi una descrizione per ricordarti di cosa si tratta"></textarea>
+            </div>
+            
+            <div class="buttons-container">
+                <button class="btn btn-primary" id="saveBtn">Salva</button>
+                <button class="btn btn-danger" id="clearBtn">Pulisci Campi</button>
+            </div>
+            
+            <div class="radio-player">
+                <div class="radio-header">
+                    <div class="radio-icon">📻</div>
+                    <div>
+                        <h3>Il Mio Player Radio</h3>
+                        <p>In riproduzione: <span id="current-station">Nessuna stazione selezionata</span></p>
+                    </div>
+                </div>
+                
+                <div class="radio-controls">
+                    <button class="play-btn" id="play-btn">▶</button>
+                    <div class="volume-control">
+                        <span>🔈</span>
+                        <input type="range" min="0" max="100" value="50" class="volume-slider" id="volume-slider">
+                        <span>🔊</span>
+                    </div>
+                </div>
+                
+                <div class="station-info">
+                    <p>Volume: <span id="volume-value">50%</span></p>
+                    <p>Stato: <span id="player-status">Fermato</span></p>
+                </div>
+                
+                <div class="station-form">
+                    <h4>Aggiungi una nuova stazione radio</h4>
+                    <div class="form-group">
+                        <label for="stationName">Nome della stazione:</label>
+                        <input type="text" id="stationName" placeholder="Es. Radio Italia">
+                    </div>
+                    <div class="form-group">
+                        <label for="stationUrl">URL del flusso radio:</label>
+                        <input type="text" id="stationUrl" placeholder="Es. https://stream.radioitalia.it/radioitalia">
+                    </div>
+                    <button class="btn btn-radio" id="addStationBtn">Aggiungi Stazione</button>
+                </div>
+                
+                <div class="saved-stations">
+                    <h4>Le tue stazioni salvate</h4>
+                    <div id="stationsList">
+                        <div class="empty-message">Nessuna stazione salvata. Aggiungi la tua prima stazione radio!</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="content-section" id="content-section">
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Cerca tra i tuoi contenuti...">
+                <button class="btn btn-primary" id="searchBtn">Cerca</button>
+            </div>
+            
+            <div class="links-container">
+                <section class="video-section" id="video-section">
+                    <h2><i class="fab fa-youtube"></i> Video Salvati</h2>
+                    <div id="videoList">
+                        <div class="empty-message">Nessun video salvato. Aggiungi il tuo primo video!</div>
+                    </div>
+                </section>
+                
+                <section class="sites-section" id="sites-section">
+                    <h2><i class="fas fa-globe"></i> Siti Web Salvati</h2>
+                    <div id="sitesList">
+                        <div class="empty-message">Nessun sito salvato. Aggiungi il tuo primo sito!</div>
+                    </div>
+                </section>
+            </div>
+        </section>
+    </div>
+    
+    <nav class="mobile-menu">
+        <div class="mobile-menu-buttons">
+            <button class="mobile-menu-btn active" data-target="input-section">
+                <i class="fas fa-plus"></i>
+                <span>Aggiungi</span>
+            </button>
+            <button class="mobile-menu-btn" data-target="video-section">
+                <i class="fab fa-youtube"></i>
+                <span>Video</span>
+            </button>
+            <button class="mobile-menu-btn" data-target="sites-section">
+                <i class="fas fa-globe"></i>
+                <span>Siti Web</span>
+            </button>
+            <button class="mobile-menu-btn" data-target="radio-section">
+                <i class="fas fa-music"></i>
+                <span>Radio</span>
+            </button>
+        </div>
+    </nav>
+    
+    <div class="instructions">
+        <h3>Come usare questa applicazione:</h3>
+        <p>1. Seleziona se vuoi salvare un video o un sito web</p>
+        <p>2. Inserisci il titolo del contenuto che vuoi ricordare</p>
+        <p>3. Incolla l'URL (per video e siti)</p>
+        <p>4. Aggiungi una descrizione (facoltativa) per aiutarti a ricordare</p>
+        <p>5. Clicca "Salva" per memorizzarlo</p>
+        <p>6. Usa il player radio integrato per ascoltare le tue stazioni preferite</p>
+        <p>7. Aggiungi nuove stazioni radio con il modulo dedicato</p>
+        <p>8. Usa la barra di ricerca per trovare rapidamente i tuoi contenuti</p>
+    </div>
+    
+    <footer>
+        <p>Pannello Memoria - Creato per aiutarti a ricordare i tuoi contenuti preferiti</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
